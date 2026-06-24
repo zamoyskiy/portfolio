@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кирилл Замойский - 3D Motion Designer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Helvetica:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #0a0a1a 50%, #1a0a2e 100%);
+            color: #ffffff;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background-color: rgba(10, 10, 10, 0.92);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 1.5rem 2rem;
+            transition: all 0.3s ease;
+        }
+
+        nav.scrolled {
+            background-color: rgba(10, 10, 10, 0.95);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-container {
+            max-width: 100%;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .nav-logo {
+            font-size: 1.2rem;
+            font-weight: 500;
+            letter-spacing: -0.5px;
+            font-style: normal;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            font-size: 0.85rem;
+            opacity: 0.6;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            transition: opacity 0.2s;
+        }
+
+        .nav-links a:hover {
+            opacity: 1;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding-top: 140px;
+            padding-bottom: 80px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            padding: 0 2rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 10vw, 5.5rem);
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            line-height: 1.05;
+            letter-spacing: -2px;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(0.95rem, 1.5vw, 1.15rem);
+            color: #999999;
+            margin-bottom: 2.5rem;
+            line-height: 1.7;
+            font-weight: 300;
+            letter-spacing: 0.3px;
+            max-width: 650px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 1.2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.85rem 2.2rem;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 0.9rem;
+            border-radius: 1px;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            cursor: pointer;
+            background-color: transparent;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        .btn:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-color: #ffffff;
+        }
+
+        .btn-primary {
+            background-color: #ffffff;
+            color: #0a0a0a;
+            border: 1px solid #ffffff;
+            font-weight: 600;
+        }
+
+        .btn-primary:hover {
+            opacity: 0.85;
+            transform: translateY(-2px);
+        }
+
+        /* Portfolio Section */
+        .portfolio {
+            padding: 100px 0;
+            background-color: transparent;
+        }
+
+        .portfolio-header {
+            max-width: 100%;
+            padding: 0 2rem;
+            margin-bottom: 60px;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: clamp(2.2rem, 6vw, 3.5rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            letter-spacing: -1px;
+            line-height: 1.2;
+        }
+
+        .section-subtitle {
+            font-size: 1rem;
+            color: #999999;
+            font-weight: 300;
+            letter-spacing: 0.3px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+            width: 100%;
+            padding: 0 2rem;
+        }
+
+        .project-card {
+            position: relative;
+            overflow: hidden;
+            background-color: #1a1a1a;
+            aspect-ratio: 1;
+            cursor: pointer;
+            border-radius: 1px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .project-card:hover {
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+            transform: translateY(-4px);
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .project-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .project-card:hover .project-image {
+            transform: scale(1.06);
+        }
+
+        .project-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.4) 0%, rgba(0, 0, 30, 0.6) 100%);
+            display: flex;
+            align-items: flex-end;
+            padding: 1.5rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .project-card:hover .project-overlay {
+            opacity: 1;
+        }
+
+        .project-info h3 {
+            font-size: 1.3rem;
+            margin: 0.4rem 0 0 0;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            line-height: 1.2;
+        }
+
+        .project-category {
+            font-size: 0.7rem;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            font-weight: 500;
+        }
+
+        .view-more {
+            text-align: center;
+            margin-top: 50px;
+            padding: 0 2rem;
+        }
+
+        .view-more a {
+            color: #ffffff;
+            font-size: 0.95rem;
+            opacity: 0.6;
+            font-weight: 300;
+            letter-spacing: 0.3px;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding-bottom: 2px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.2s;
+        }
+
+        .view-more a:hover {
+            opacity: 1;
+            border-bottom-color: #ffffff;
+        }
+
+        /* About Section */
+        .about {
+            padding: 100px 2rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .about h2 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            letter-spacing: -1px;
+            line-height: 1.3;
+        }
+
+        .about-text {
+            color: #cccccc;
+            line-height: 1.9;
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+            font-weight: 300;
+            letter-spacing: 0.2px;
+        }
+
+        .about ul {
+            list-style: none;
+            color: #999999;
+            margin-bottom: 2rem;
+        }
+
+        .about li {
+            padding: 0.7rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            font-weight: 400;
+            font-size: 0.95rem;
+            letter-spacing: 0.2px;
+        }
+
+        .about li:before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 6px;
+            height: 6px;
+            background-color: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 100px 2rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .contact h2 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            letter-spacing: -1px;
+            text-align: center;
+        }
+
+        .contact-intro {
+            color: #999999;
+            margin-bottom: 3rem;
+            line-height: 1.8;
+            text-align: center;
+            font-size: 0.95rem;
+            font-weight: 300;
+            letter-spacing: 0.2px;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 1rem;
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #ffffff;
+            border-radius: 1px;
+            font-size: 0.9rem;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            font-weight: 400;
+            transition: all 0.2s;
+        }
+
+        input::placeholder, textarea::placeholder {
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: rgba(255, 255, 255, 0.3);
+            background-color: rgba(255, 255, 255, 0.08);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 140px;
+            font-weight: 300;
+        }
+
+        .form-submit {
+            width: 100%;
+            padding: 1rem;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 1px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            letter-spacing: 0.5px;
+        }
+
+        .form-submit:hover {
+            background-color: rgba(255, 255, 255, 0.15);
+            border-color: #ffffff;
+        }
+
+        /* Contact Links */
+        .contact-links-section {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 2.5rem;
+            margin-top: 3rem;
+            text-align: center;
+        }
+
+        .contact-label {
+            color: #666666;
+            font-size: 0.8rem;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 500;
+        }
+
+        .contact-links {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .contact-link {
+            color: #ffffff;
+            font-size: 0.9rem;
+            opacity: 0.6;
+            transition: opacity 0.2s;
+            font-weight: 400;
+            letter-spacing: 0.3px;
+        }
+
+        .contact-link:hover {
+            opacity: 1;
+        }
+
+        /* Footer */
+        footer {
+            padding: 3rem 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            background-color: rgba(10, 10, 10, 0.5);
+            text-align: center;
+        }
+
+        footer p {
+            color: #666666;
+            font-size: 0.8rem;
+            margin: 0;
+            letter-spacing: 0.3px;
+            font-weight: 300;
+        }
+
+        /* Notification */
+        .message {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: rgba(255, 255, 255, 0.15);
+            color: #ffffff;
+            padding: 1rem 1.5rem;
+            border-radius: 1px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            z-index: 2000;
+            display: none;
+            backdrop-filter: blur(10px);
+            font-weight: 500;
+            font-size: 0.9rem;
+            letter-spacing: 0.3px;
+        }
+
+        .message.show {
+            display: block;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .nav-container {
+                padding: 0 1rem;
+            }
+
+            .nav-links {
+                gap: 1.5rem;
+            }
+
+            .nav-links a {
+                font-size: 0.75rem;
+            }
+
+            .hero {
+                padding-top: 100px;
+            }
+
+            .button-group {
+                flex-direction: column;
+                width: 100%;
+                padding: 0 1rem;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .projects-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+                gap: 1rem;
+                padding: 0 1rem;
+            }
+
+            .portfolio-header {
+                padding: 0 1rem;
+            }
+
+            .contact-links {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .contact-link {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">Кирилл Замойский</div>
+            <div class="nav-links">
+                <a href="#portfolio">Работы</a>
+                <a href="#about">О себе</a>
+                <a href="#contact">Контакты</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>3D Motion<br>Designer</h1>
+            <p class="hero-subtitle">Создаю впечатляющие трёхмерные проекты через моушн-дизайн, цифровое искусство и визуальное повествование</p>
+            <div class="button-group">
+                <a href="https://www.behance.net/yiksyomaz" target="_blank" class="btn">Смотреть на Behance ↗</a>
+                <a href="#contact" class="btn btn-primary">Написать мне</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section class="portfolio" id="portfolio">
+        <div class="portfolio-header">
+            <h2 class="section-title">Избранные работы</h2>
+            <p class="section-subtitle">3D анимация, моушн-дизайн и визуализация продуктов</p>
+        </div>
+
+        <div class="projects-grid">
+            <a href="https://www.behance.net/yiksyomaz" target="_blank" class="project-card">
+                <img src="https://images.unsplash.com/photo-1618005182384-a83a8e7d3e6f?w=600&h=600&fit=crop&q=80" alt="GO Cloud 2025" class="project-image">
+                <div class="project-overlay">
+                    <div class="project-info">
+                        <p class="project-category">3D Motion</p>
+                        <h3>GO Cloud 2025</h3>
+                    </div>
+                </div>
+            </a>
+
+            <a href="https://www.behance.net/yiksyomaz" target="_blank" class="project-card">
+                <img src="https://images.unsplash.com/photo-1579274455863-6bfb1c4a1a5e?w=600&h=600&fit=crop&q=80" alt="RAKETA" class="project-image">
+                <div class="project-overlay">
+                    <div class="project-info">
+                        <p class="project-category">3D Animation</p>
+                        <h3>RAKETA|MALEVICH</h3>
+                    </div>
+                </div>
+            </a>
+
+            <a href="https://www.behance.net/yiksyomaz" target="_blank" class="project-card">
+                <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=600&h=600&fit=crop&q=80" alt="SafeERP" class="project-image">
+                <div class="project-overlay">
+                    <div class="project-info">
+                        <p class="project-category">Product Visualization</p>
+                        <h3>SafeERP</h3>
+                    </div>
+                </div>
+            </a>
+
+            <a href="https://www.behance.net/yiksyomaz" target="_blank" class="project-card">
+                <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=600&h=600&fit=crop&q=80" alt="Rustomograf" class="project-image">
+                <div class="project-overlay">
+                    <div class="project-info">
+                        <p class="project-category">3D Design</p>
+                        <h3>Rustomograf</h3>
+                    </div>
+                </div>
+            </a>
+
+            <a href="https://www.behance.net/yiksyomaz" target="_blank" class="project-card">
+                <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&h=600&fit=crop&q=80" alt="SALOMON XT-6" class="project-image">
+                <div class="project-overlay">
+                    <div class="project-info">
+                        <p class="project-category">Product Design</p>
+                        <h3>SALOMON XT-6</h3>
+                    </div>
+                </div>
+            </a>
+
+            <a href="https://www.behance.net/yiksyomaz" target="_blank" class="project-card">
+                <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=600&h=600&fit=crop&q=80" alt="AIJ Conference" class="project-image">
+                <div class="project-overlay">
+                    <div class="project-info">
+                        <p class="project-category">Motion Design</p>
+                        <h3>AIJ Conference 2024</h3>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <div class="view-more">
+            <a href="https://www.behance.net/yiksyomaz" target="_blank">Смотреть все работы на Behance →</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <h2>О себе</h2>
+        <p class="about-text">Я 3D motion designer с опытом 3+ лет создания впечатляющих трёхмерных проектов и анимации. Мой опыт охватывает 3D моделирование, анимацию, визуальные эффекты и моушн-дизайн для технологических компаний, люксовых брендов и креативных агентств.</p>
+
+        <p class="about-text">Я специализируюсь на:</p>
+
+        <ul>
+            <li>3D Motion Design & Animation</li>
+            <li>Визуализация продуктов</li>
+            <li>Визуальные эффекты & Композитинг</li>
+            <li>Арт-директ & Дизайн-направление</li>
+            <li>Настройка материалов и освещения</li>
+        </ul>
+
+        <p class="about-text">Сейчас открыт для фриланс-проектов и полной занятости. Давайте создадим что-то необычное вместе.</p>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <h2>Давайте поговорим</h2>
+        <p class="contact-intro">Есть проект на уме? Я заинтересован в фриланс-проектах, сотрудничестве и креативных вызовах. Напишите мне!</p>
+
+        <form id="contactForm">
+            <div class="form-group">
+                <input type="text" name="name" placeholder="Ваше имя" required>
+            </div>
+
+            <div class="form-group">
+                <input type="email" name="email" placeholder="your@email.com" required>
+            </div>
+
+            <div class="form-group">
+                <textarea name="message" placeholder="Расскажите о вашем проекте..." required></textarea>
+            </div>
+
+            <button type="submit" class="form-submit">Отправить сообщение</button>
+        </form>
+
+        <div class="contact-links-section">
+            <p class="contact-label">Или напишите напрямую:</p>
+            <div class="contact-links">
+                <a href="mailto:indicud45@gmail.com" class="contact-link">📧 indicud45@gmail.com</a>
+                <a href="https://t.me/kzamoyskiy" target="_blank" class="contact-link">💬 @kzamoyskiy</a>
+                <a href="tel:+79654657761" class="contact-link">📱 +7 (965) 465-7761</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2025 Кирилл Замойский. 3D Motion Designer. Москва.</p>
+    </footer>
+
+    <!-- Notification -->
+    <div id="message" class="message"></div>
+
+    <script>
+        // Navigation scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Form submission
+        const form = document.getElementById('contactForm');
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const name = form.name.value;
+            const email = form.email.value;
+            const message = form.message.value;
+
+            showMessage('✓ Спасибо! Я получу ваше сообщение.');
+            form.reset();
+
+            console.log({ name, email, message });
+        });
+
+        function showMessage(text) {
+            const msgEl = document.getElementById('message');
+            msgEl.textContent = text;
+            msgEl.classList.add('show');
+            
+            setTimeout(() => {
+                msgEl.classList.remove('show');
+            }, 3000);
+        }
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
